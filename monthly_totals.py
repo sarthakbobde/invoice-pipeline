@@ -46,6 +46,7 @@ running_vendor_total = con.sql(
         SUM(total) OVER (PARTITION BY vendor_id ORDER BY month) AS running_total,
         total - LAG(total) OVER (PARTITION BY vendor_id ORDER BY month) AS change
     FROM monthly
+    ORDER BY vendor_id, month
     """   
 )
 
